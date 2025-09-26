@@ -54,6 +54,9 @@
         <li class="nav-item">
           <a class="nav-link" href="../Contacto/contacto.html">Contacto</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../Login_admin/login_admin.html">Iniciar sesión</a>
+        </li>
       </ul>
     </div>
   </div>
@@ -79,12 +82,11 @@
 <section id="contacto" class="contacto">
   <h2 class="seccion-titulo">Encuentranos en nuestras redes sociales y WhatsApp</h2>
   <div class="contact-container">
-    <form class="contact-form">
-      <h3>¿Tienes preguntas? Escribenos</h3>
-      <input type="text" placeholder="Nombre*" required>
-      <input type="email" placeholder="E-mail*" required>
-      <input type="text" placeholder="Asunto">
-      <textarea placeholder="Mensaje*" required></textarea>
+    <form class="contact-form" action="../../procesar_contacto.php" method="POST">
+      <input type="text" name="nombre" placeholder="Nombre*" required>
+      <input type="email" name="email" placeholder="E-mail*" required>
+      <input type="text" name="asunto" placeholder="Asunto">
+      <textarea name="mensaje" placeholder="Mensaje*" required></textarea>
       <button type="submit">Enviar</button>
     </form>
 

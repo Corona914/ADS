@@ -159,23 +159,39 @@ document.addEventListener("DOMContentLoaded", function () {
     formData.append('experiencia', document.getElementById('experiencia').value);
     formData.append('motivo', document.getElementById('motivo').value);
 
+    // Mostrar mensaje de carga
+    const submitButton = this.querySelector('button[type="submit"]');
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Enviando...';
+
     // Enviar datos al backend
     fetch('../../registrar_adopcion.php', {
       method: 'POST',
       body: formData
     })
-    .then(response => response.json())
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Error en la respuesta del servidor');
+      }
+      return response.json();
+    })
     .then(data => {
       if (data.success) {
         alert('¡Gracias por tu interés en adoptar! Hemos recibido tu solicitud y nos pondremos en contacto contigo pronto.');
         this.reset();
       } else {
-        alert('Error: ' + data.message);
+        throw new Error(data.message || 'Error al procesar la solicitud');
       }
     })
     .catch(error => {
       console.error('Error:', error);
-      alert('Ocurrió un error al enviar la solicitud. Por favor, intenta de nuevo.');
+      alert('Error: ' + error.message);
+    })
+    .finally(() => {
+      // Restaurar el botón
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
     });
   });
   

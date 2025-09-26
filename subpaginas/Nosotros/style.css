@@ -86,7 +86,9 @@ h1 {
 
 .hero {
   background-image: url('imagenes/fotodeperroygato.jpg');
-  min-height: 450px;
+  background-size: 90% 100%;
+  background-position: center;
+  min-height: 600px;
   text-align: center;
 }
 

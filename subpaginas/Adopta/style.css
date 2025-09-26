@@ -86,6 +86,7 @@ h1 {
 
 .hero {
   background-image: url('imagenes/Perrosygatos.png');
+  background-size: cover;
   min-height: 450px;
   text-align: center;
 }
@@ -819,3 +820,33 @@ footer {
   font-size: 1rem;
   line-height: 1.5;
 }
+
+
+.galeria {
+        display: grid;
+        /* Define 3 columnas de igual tamaño */
+        grid-template-columns: repeat(3, 1fr);
+        /* Espacio entre las tarjetas */
+        gap: 20px; 
+        padding: 20px;
+    }
+
+    /* Ajuste para que las tarjetas no tengan un ancho fijo y se adapten al grid */
+    .mascota-card {
+        width: 100% !important; /* Importante para sobreescribir el style="width: 18rem;" */
+    }
+
+    /* ---- MEDIA QUERY PARA HACERLO RESPONSIVO ---- */
+    /* Para pantallas de tamaño mediano (tablets), mostramos 2 columnas */
+    @media (max-width: 992px) {
+        .galeria {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* Para pantallas pequeñas (celulares), mostramos 1 columna */
+    @media (max-width: 768px) {
+        .galeria {
+            grid-template-columns: 1fr;
+        }
+    }

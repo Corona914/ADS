@@ -54,6 +54,9 @@
           <li class="nav-item">
             <a class="nav-link" href="../Contacto/contacto.html">Contacto</a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../Login_admin/login_admin.html">Iniciar sesión</a>
+          </li>
         </ul>
       </div>
     </div>
@@ -99,6 +102,36 @@
       <img src="imagenes/Comida.png" alt="Croquetas para perros" class="imagen-otros">
     </div>
   </div>
+
+  <!-- Formulario de donación -->
+  <div class="donar-cuenta mt-5">
+    <h4>ENVÍA TU COMPROBANTE</h4>
+    <form id="donationForm" class="needs-validation" novalidate enctype="multipart/form-data">
+      <div class="mb-3">
+        <p><strong>Nombre completo:</strong></p>
+        <input type="text" class="form-control" id="donorName" name="donorName" required>
+        <div class="invalid-feedback">
+          Por favor ingresa tu nombre
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <p><strong>Comentario:</strong></p>
+        <textarea class="form-control" id="donorComment" name="donorComment" rows="3" placeholder="¿Algo que quieras compartirnos?"></textarea>
+      </div>
+      
+      <div class="mb-3">
+        <p><strong>Comprobante de donación:</strong></p>
+        <input type="file" class="form-control" id="donationReceipt" name="donationReceipt" accept=".pdf,.jpg,.jpeg,.png" required>
+        <div class="invalid-feedback">
+          Por favor adjunta tu comprobante de donación
+        </div>
+        <p class="form-text"><em>Formatos aceptados: PDF, JPG, PNG</em></p>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">Enviar comprobante</button>
+    </form>
+  </div>
 </section>
 
     
@@ -135,7 +168,6 @@
 
 
     
-   
 
    <!-- Contacto -->
 <section id="contacto" class="contacto">
@@ -221,5 +253,36 @@
         <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
         <script src="main.js"></script>
 
+    <!-- Script para el formulario de donación -->
+    <script>
+      document.getElementById('donationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!this.checkValidity()) {
+          e.stopPropagation();
+          this.classList.add('was-validated');
+          return;
+        }
+
+        const formData = new FormData(this);
+
+        fetch('procesar_donacion.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          alert(data.message);
+          if(data.message.includes('Gracias')) {
+            this.reset();
+            this.classList.remove('was-validated');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Ocurrió un error al procesar tu donación. Por favor, intenta de nuevo.');
+        });
+      });
+    </script>
   </body>
 </html>

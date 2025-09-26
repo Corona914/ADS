@@ -85,8 +85,9 @@ h1 {
 /* Seccion Hero */
 
 .hero {
-  background-image: url('/imagenes/fotodeHuskys.jpg');
-  min-height: 450px;
+  background-image: url('/imagenes/Huskys.jpg');
+  min-height: 500px;
+  background-size: cover;
   text-align: center;
 }
 
