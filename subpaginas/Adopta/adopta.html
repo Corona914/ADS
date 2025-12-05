@@ -1,235 +1,269 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <!-- Metadatos --><!--Son palabras que ayudan a que sitio se posicione en primeros lugares cuando lo hacemos publico-->
+<head>
     <meta charset="utf-8">
     <meta name="author" content="Ethiel Loo">
-    <meta name="description" content="Pagina Web de ayuda a perros de la calle">
-    <meta name="keywords" content="Ayuda, adopcion, rehabilitacion, donación">
+    <meta name="description" content="Página Web de ayuda a perros de la calle">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Titulo -->
-    <title>PuppyFeliz | Ayuda a perros de la calle</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <!-- Iconos de Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <!-- CSS -->
-    <link href="style.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Rubik+Dirt&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    
+    <title>Adopta | PuppyFeliz</title>
+    <link rel="icon" type="image/x-icon" href="../../imagenes/icono.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
+    
+    <link href="../../style.css" rel="stylesheet">
 
-
-  </head>
-  <body>
+    <style>
+        /* Ajustes rápidos para asegurar que se vea bien si falta style.css */
+        :root { --color-principal: #ff8c00; --color-texto: #333; }
+        body { font-family: 'Quicksand', sans-serif; color: var(--color-texto); background-color: #f9f9f9; }
+        h1, h2, .navbar-brand { font-family: 'Lobster', cursive; }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../imagenes/hero-bg.jpg'); /* Asegúrate de tener esta imagen o cambia el color */
+            background-color: #333;
+            background-size: cover;
+            height: 40vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .mascota-card { transition: transform 0.3s; border: none; }
+        .mascota-card:hover { transform: translateY(-5px); }
+        .btn-adoptar { background-color: var(--color-principal); border: none; }
+        .btn-adoptar:hover { background-color: #e07b00; }
+        footer { background-color: #2c2c2c; color: white; margin-top: auto; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
   
-    <!-- Barra de navegacion -->
-    <nav class="navbar navbar-expand-md navbar-light">
-      <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-toggler" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../imagenes/icono.png" width="40" height="40" class="me-2" alt="Logo">
+            PuppyFeliz
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbar-toggler">
-          <a class="navbar-brand" href="#">
-            <img src="imagenes/icono.png" width="50" alt="Logo de la página web">
-          </a>
-          <ul class="navbar-nav d-flex justify-content-center align-items-center">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="../../index.html">Inicio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="../Donativos/donativos.html">Donativos</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="../Adopta/adopta.html">Adopta</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="../Contacto/contacto.html">Contacto</a>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Donativos/donativos.html">Donativos</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold text-warning" href="#">Adopta</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Contacto/contacto.html">Contacto</a></li>
+            <li class="nav-item ms-lg-3">
+                <a class="btn btn-outline-warning rounded-pill px-4" href="../Login_admin/login_admin.html">Login</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <!-- Seccion Hero -->
-    <section class="hero align-items-stretch">
-      <div href="#" class="logotipo" id="logotipo">
-        <h1 class="texto-animado" id="logo">Adopta</h1>
-        <p class="subtitulo">Proceso</p>
-      </div>
-    </main>
-  
-    <script src="./main.js"></script>
-      
+    <header class="hero">
+        <h1 class="display-3 fw-bold">Encuentra a tu mejor amigo</h1>
+        <p class="lead">Ellos están esperando una segunda oportunidad</p>
+    </header>
+
+    <section class="container my-5">
+        <div class="card border-0 shadow-sm p-4 bg-white rounded-4">
+            <h5 class="fw-bold mb-3 text-secondary"><i class="bi bi-sliders"></i> Filtrar Mascotas</h5>
+            <div class="row g-3 align-items-end">
+                
+                <div class="col-md-3">
+                    <label for="filtro-tipo" class="form-label fw-semibold">Especie</label>
+                    <select id="filtro-tipo" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="Perro">Perro</option>
+                        <option value="Gato">Gato</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="filtro-tamano" class="form-label fw-semibold">Tamaño</label>
+                    <select id="filtro-tamano" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="Pequeño">Pequeño</option>
+                        <option value="Mediano">Mediano</option>
+                        <option value="Grande">Grande</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold d-block">Género</label>
+                    <div class="d-flex gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="macho" value="Macho">
+                            <label class="form-check-label" for="macho">Macho</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hembra" value="Hembra">
+                            <label class="form-check-label" for="hembra">Hembra</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <button id="eliminar-filtros" class="btn btn-outline-danger w-100">
+                        <i class="bi bi-trash3"></i> Limpiar Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
     </section>
 
-<!--Adopciones-->
-<section id="adopciones">
-  <div class="filtros">
-    <h2>Encuentra a tu mascota ideal</h2>
-
-    <select id="filtro-tipo">
-      <option value="">Cualquier Tipo</option>
-      <option value="perro">Perro</option>
-      <option value="gato">Gato</option>
-    </select>
-
-    <select id="filtro-tamano">
-      <option value="">Cualquier Tamaño</option>
-      <option value="chico">Chico</option>
-      <option value="mediano">Mediano</option>
-      <option value="grande">Grande</option>
-    </select>
-
-    <div class="filtro-sexo">
-      <label><input type="checkbox" id="hembra"> Hembra</label>
-      <label><input type="checkbox" id="macho"> Macho</label>
-    </div>
-
-    <button id="eliminar-filtros">Eliminar filtros</button>
-  </div>
-
-  <div class="galeria" id="galeria-mascotas">
-    <!-- Mascotas se insertarán aquí automáticamente -->
-  </div>
-</section>
-
-<!-- Formulario de Registro para Adopción -->
-<section id="formulario-adopcion" class="seccion-clara">
-  <div class="container">
-    <h2 class="seccion-titulo">Registro para Adopción</h2>
-    <p class="seccion-texto">Completa el siguiente formulario para iniciar tu proceso de adopción</p>
-    
-    <form id="formulario" class="formulario">
-      <div class="row">
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="nombre" class="form-label">Nombre completo*</label>
-            <input type="text" class="form-control" id="nombre" required>
-          </div>
+    <section class="container mb-5">
+        <h2 class="text-center mb-4 fw-bold" style="color: var(--color-principal);">Nuestros Peludos</h2>
+        
+        <div id="galeria-mascotas" class="row justify-content-center g-4">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-warning" role="status"></div>
+                <p class="mt-2 text-muted">Buscando huellitas...</p>
+            </div>
         </div>
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="email" class="form-label">Correo electrónico*</label>
-            <input type="email" class="form-control" id="email" required>
-          </div>
+    </section>
+
+    <footer class="text-center pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 text-md-start mb-4">
+                    <h4 class="font-lobster text-warning mb-3">PuppyFeliz</h4>
+                    <p class="small text-white-50">Rescatando corazones y uniendo familias desde 2025. Tu apoyo hace posible nuestra misión.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Síguenos</h5>
+                    <div class="fs-4">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="fw-bold mb-3">Contacto</h5>
+                    <p class="small text-white-50 mb-1"><i class="bi bi-envelope me-2"></i> adopciones@puppyfeliz.com</p>
+                    <p class="small text-white-50"><i class="bi bi-geo-alt me-2"></i> Ciudad de México</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="small text-white-50 mb-0">© 2025 PuppyFeliz - Todos los derechos reservados.</p>
         </div>
-      </div>
+    </footer>
 
-      <div class="row">
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="telefono" class="form-label">Teléfono*</label>
-            <input type="tel" class="form-control" id="telefono" required>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="direccion" class="form-label">Dirección*</label>
-            <input type="text" class="form-control" id="direccion" required>
-          </div>
-        </div>
-      </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-      <div class="row">
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="tipo-vivienda" class="form-label">Tipo de vivienda*</label>
-            <select class="form-select" id="tipo-vivienda" required>
-              <option value="">Selecciona una opción</option>
-              <option value="casa">Casa</option>
-              <option value="departamento">Departamento</option>
-              <option value="otro">Otro</option>
-            </select>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="mb-3">
-            <label for="experiencia" class="form-label">¿Tienes experiencia con mascotas?*</label>
-            <select class="form-select" id="experiencia" required>
-              <option value="">Selecciona una opción</option>
-              <option value="si">Sí</option>
-              <option value="no">No</option>
-            </select>
-          </div>
-        </div>
-      </div>
+    <script>
+        const basePath = '../../'; 
+        let todosLosAnimales = []; // Almacén global de datos
 
-      <div class="mb-3">
-        <label for="motivo" class="form-label">¿Por qué quieres adoptar una mascota?*</label>
-        <textarea class="form-control" id="motivo" rows="3" required></textarea>
-      </div>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Cargar datos de la API
+            fetch('../../api_mascotas.php')
+                .then(response => {
+                    if (!response.ok) throw new Error("Error en la red");
+                    return response.json();
+                })
+                .then(animales => {
+                    todosLosAnimales = animales;
+                    renderizarGaleria(todosLosAnimales);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('galeria-mascotas').innerHTML = 
+                        `<div class="alert alert-danger">Hubo un problema cargando las mascotas. Intenta de nuevo.</div>`;
+                });
 
-      <div class="mb-3">
-        <div class="form-check">
-          <input class="form-check-input" type="checkbox" id="terminos" required>
-          <label class="form-check-label" for="terminos">
-            Acepto los términos y condiciones de adopción*
-          </label>
-        </div>
-      </div>
+            // 2. Eventos de los filtros
+            const inputs = document.querySelectorAll('#filtro-tipo, #filtro-tamano, #macho, #hembra');
+            inputs.forEach(input => input.addEventListener('change', aplicarFiltros));
 
-      <div class="mb-3">
-        <button type="submit" class="btn btn-primary">Enviar solicitud</button>
-      </div>
-    </form>
-  </div>
-</section>
+            // 3. Botón Limpiar
+            document.getElementById('eliminar-filtros').addEventListener('click', function() {
+                document.getElementById('filtro-tipo').value = '';
+                document.getElementById('filtro-tamano').value = '';
+                document.getElementById('macho').checked = false;
+                document.getElementById('hembra').checked = false;
+                renderizarGaleria(todosLosAnimales);
+            });
+        });
 
-<footer class="seccion-oscura d-flex flex-column align-items-center justify-content-center"> 
-  <img class="footer-logo" src="imagenes/icono - copia.png" alt="Logo del portafolio">
-  <p class="footer-texto text-center">En PuppyFeliz rescatamos <br>
-    animales en situación de abandono,<br> 
-    dándoles una segunda oportunidad<br>
-     con amor y cuidados. <br>
-     Fomentamos la empatía, <br>
-     el respeto y la adopción responsable.</p>
-  <div class="iconos-redes-sociales d-flex flex-wrap align-items-center justify-content-center">
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-whatsapp"></i>
-    </a>
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-facebook"></i>
-    </a>
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-tiktok"></i>
-    </a>
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-instagram"></i>
-    </a>
-    <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-youtube"></i>
-    </a>
-  </div>
-  <div class="derechos-de-autor">PuppyFeliz (2025) &#169;</div>
-</footer>
+        // Función de filtrado
+        function aplicarFiltros() {
+            const tipo = document.getElementById('filtro-tipo').value;
+            const tamano = document.getElementById('filtro-tamano').value;
+            const esMacho = document.getElementById('macho').checked;
+            const esHembra = document.getElementById('hembra').checked;
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+            const resultado = todosLosAnimales.filter(animal => {
+                // Filtro Especie
+                if (tipo && animal.especie !== tipo) return false;
+                // Filtro Tamaño (ignora mayúsculas/minúsculas)
+                if (tamano && animal.tamaño && animal.tamaño.toLowerCase() !== tamano.toLowerCase()) return false;
+                // Filtro Género
+                if (esMacho || esHembra) {
+                    if (esMacho && animal.genero === 'Macho') return true;
+                    if (esHembra && animal.genero === 'Hembra') return true;
+                    return false;
+                }
+                return true;
+            });
 
-        <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
-        <script src="main.js"></script>
+            renderizarGaleria(resultado);
+        }
 
-  </body>
-  <script>
-    document.getElementById('eliminar-filtros').addEventListener('click', function() {
-      // Reiniciar selects
-      document.getElementById('filtro-tipo').value = '';
-      document.getElementById('filtro-tamano').value = '';
-  
-      // Desmarcar checkboxes
-      document.getElementById('hembra').checked = false;
-      document.getElementById('macho').checked = false;
-    });
-  </script>
-  
+        // Función de renderizado (Pintar HTML)
+        function renderizarGaleria(lista) {
+            const galeria = document.getElementById('galeria-mascotas');
+            
+            if (lista.length === 0) {
+                galeria.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-emoji-frown fs-1 text-muted"></i>
+                        <p class="mt-3 text-muted">No encontramos mascotas con esas características.</p>
+                    </div>`;
+                return;
+            }
 
+            let html = '';
+            lista.forEach(animal => {
+                const fotoSrc = animal.foto_principal ? basePath + animal.foto_principal : basePath + 'uploads/mascotas/placeholder.png';
+                
+                html += `
+                <div class="col-md-6 col-lg-4 d-flex justify-content-center">
+                    <div class="card mascota-card shadow-sm h-100" style="width: 100%; max-width: 350px;">
+                        <div style="height: 250px; overflow: hidden;">
+                            <img src="${fotoSrc}" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="${animal.nombre}">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h4 class="card-title fw-bold text-warning mb-0">${animal.nombre}</h4>
+                                <span class="badge bg-secondary">${animal.especie}</span>
+                            </div>
+                            <p class="card-text text-muted small flex-grow-1">
+                                ${animal.descripcion ? animal.descripcion.substring(0, 80) + '...' : 'Busca un hogar amoroso.'}
+                            </p>
+                            <ul class="list-unstyled small text-secondary mb-3">
+                                <li><i class="bi bi-cake2 me-2"></i> ${animal.edad} años</li>
+                                <li><i class="bi bi-gender-ambiguous me-2"></i> ${animal.genero}</li>
+                                <li><i class="bi bi-arrows-fullscreen me-2"></i> ${animal.tamaño || 'N/A'}</li>
+                            </ul>
+                            <button class="btn btn-adoptar text-white w-100 fw-bold rounded-pill mt-auto" 
+                                    onclick="window.open('formulario_adopcion.html?id=${animal.id_mascota}', '_blank')">
+                                <i class="bi bi-heart-fill me-2"></i> ¡Adóptame!
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            galeria.innerHTML = html;
+        }
+    </script>
+</body>
 </html>

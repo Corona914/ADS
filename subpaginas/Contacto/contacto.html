@@ -1,162 +1,316 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <!-- Metadatos --><!--Son palabras que ayudan a que sitio se posicione en primeros lugares cuando lo hacemos publico-->
+<head>
     <meta charset="utf-8">
-    <meta name="author" content="Ethiel Loo">
-    <meta name="description" content="Pagina Web de ayuda a perros de la calle">
-    <meta name="keywords" content="Ayuda, adopcion, rehabilitacion, donación">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Titulo -->
-    <title>PuppyFeliz | Ayuda a perros de la calle</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <!-- Iconos de Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <!-- CSS -->
-    <link href="style.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Rubik+Dirt&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    <meta name="author" content="Ethiel Loo">
+    <title>Contacto | PuppyFeliz</title>
 
+    <link rel="icon" type="image/x-icon" href="../../imagenes/icono.png">
 
-  </head>
-  <body>
- <!-- Barra de navegacion -->
- <nav class="navbar navbar-expand-md navbar-light">
-  <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-toggler" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbar-toggler">
-      <a class="navbar-brand" href="#">
-        <img src="imagenes/icono.png" width="50" alt="Logo de la página web">
-      </a>
-      <ul class="navbar-nav d-flex justify-content-center align-items-center">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="../../index.html">Inicio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Donativos/donativos.html">Donativos</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Adopta/adopta.html">Adopta</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Contacto/contacto.html">Contacto</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
 
-    <!-- Seccion Hero -->
-    <section class="hero align-items-stretch">
-      <div href="#" class="logotipo" id="logotipo">
-        <h1 class="texto-animado" id="logo">Contactanos</h1>
-        <p class="subtitulo">Ponte en contacto con Nosotros</p>
+    <style>
+        :root {
+            --color-principal: #ff8c00; /* Naranja PuppyFeliz */
+            --color-secundario: #fff8f0;
+            --color-texto: #333;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--color-texto);
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Lobster', cursive;
+        }
+
+        /* Navbar */
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--color-principal) !important;
+        }
+
+        .nav-link.active {
+            color: var(--color-principal) !important;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero-contacto {
+            /* Asegúrate de tener una imagen de fondo o usa un color plano */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../imagenes/hero-bg.jpg');
+            background-color: #555; 
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Botones */
+        .btn-puppy {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-puppy:hover {
+            transform: scale(1.02);
+            background-color: #e07b00;
+            color: white;
+        }
+
+        /* Tarjetas de Contacto (Derecha) */
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--color-principal);
+            transition: transform 0.2s;
+        }
+        
+        .info-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* Redes Sociales - Botones Circulares */
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .social-btn:hover {
+            background-color: var(--color-principal);
+            color: white !important;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c2c2c;
+            color: #ccc;
+        }
+
+        .footer-social-icon {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-social-icon:hover {
+            color: var(--color-principal);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../imagenes/icono.png" width="40" height="40" class="me-2" alt="Logo">
+            PuppyFeliz
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Donativos/donativos.html">Donativos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Adopta/adopta.html">Adopta</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-outline-dark rounded-pill px-4" href="../Login_admin/login_admin.html">Login</a>
+            </li>
+          </ul>
+        </div>
       </div>
+    </nav>
+
+    <header class="hero-contacto">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Contáctanos</h1>
+        <p class="fs-5">Estamos aquí para resolver tus dudas y ayudarte.</p>
+      </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row g-5">
+            
+            <div class="col-lg-7">
+                <div class="card shadow-lg border-0 rounded-4 h-100">
+                    <div class="card-header text-white py-3 rounded-top-4" style="background-color: var(--color-principal);">
+                        <h3 class="mb-0 fs-5"><i class="bi bi-envelope-paper-fill me-2"></i>Envíanos un mensaje</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="form-contacto">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="nombre" class="form-label fw-bold">Nombre*</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label fw-bold">E-mail*</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="asunto" class="form-label fw-bold">Asunto</label>
+                                    <input type="text" class="form-control" id="asunto" name="asunto" placeholder="¿En qué podemos ayudarte?">
+                                </div>
+                                <div class="col-12">
+                                    <label for="mensaje" class="form-label fw-bold">Mensaje*</label>
+                                    <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                                </div>
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-puppy btn-lg">Enviar Mensaje</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="h-100 d-flex flex-column justify-content-center">
+                    <div class="mb-4">
+                        <h2 class="fw-bold mb-3" style="color: var(--color-principal);">Información de Contacto</h2>
+                        <p class="text-muted">Si tienes preguntas sobre el proceso de adopción, donativos o voluntariado, no dudes en escribirnos por cualquiera de estos medios.</p>
+                    </div>
+
+                    <div class="info-card d-flex align-items-center">
+                        <i class="bi bi-whatsapp fs-2 text-success me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">WhatsApp</h6>
+                            <a href="https://wa.me/525540897867" target="_blank" class="text-decoration-none text-dark">55 4089 7867</a>
+                        </div>
+                    </div>
+
+                    <div class="info-card d-flex align-items-center" style="border-left-color: #0d6efd;">
+                        <i class="bi bi-envelope fs-2 text-primary me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Correo Electrónico</h6>
+                            <a href="mailto:perlaethieljuarezloo@gmail.com" class="text-decoration-none text-dark small" style="word-break: break-all;">perlaethieljuarezloo@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5 class="fw-bold mb-3">Síguenos en Redes</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" target="_blank" class="social-btn text-primary"><i class="bi bi-facebook"></i></a>
+                            <a href="#" target="_blank" class="social-btn text-danger"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@puppyfeliz" target="_blank" class="social-btn text-dark"><i class="bi bi-tiktok"></i></a>
+                            <a href="https://www.youtube.com/@puppyfeliz" target="_blank" class="social-btn text-danger"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </main>
-  
-    <script src="./main.js"></script>
-      
-    </section>
 
-   
+    <footer class="text-center text-lg-start pt-5 pb-4 mt-auto">
+        <div class="container text-center text-md-start">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold text-warning">PuppyFeliz</h5>
+                    <small>Rescatando con amor desde 2025.</small>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <a href="#" class="footer-social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social-icon"><i class="bi bi-tiktok"></i></a>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <small>© 2025 Todos los derechos reservados.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
 
-
-
-   <!-- Contacto -->
-<section id="contacto" class="contacto">
-  <h2 class="seccion-titulo">Encuentranos en nuestras redes sociales y WhatsApp</h2>
-  <div class="contact-container">
-    <form class="contact-form">
-      <h3>¿Tienes preguntas? Escribenos</h3>
-      <input type="text" placeholder="Nombre*" required>
-      <input type="email" placeholder="E-mail*" required>
-      <input type="text" placeholder="Asunto">
-      <textarea placeholder="Mensaje*" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
-
-    <div class="contact-info">
-      <div>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <p>5540897867</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <p>PuppyFeliz</p>
-      </div>
-      <div>
-        <a href="https://www.tiktok.com/@TuUsuario" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="https://www.youtube.com/@TuCanal" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
-        <p>puppyfeliz</p>
-      </div>
-    </div>
-  </div>
-</section>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
-    
-<footer class="seccion-oscura d-flex flex-column align-items-center justify-content-center"> 
-  <img class="footer-logo" src="imagenes/icono - copia.png" alt="Logo del portafolio">
-  <p class="footer-texto text-center">En PuppyFeliz rescatamos <br>
-    animales en situación de abandono,<br> 
-    dándoles una segunda oportunidad<br>
-     con amor y cuidados. <br>
-     Fomentamos la empatía, <br>
-     el respeto y la adopción responsable.</p>
-  <div class="iconos-redes-sociales d-flex flex-wrap align-items-center justify-content-center">
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-whatsapp"></i>
-    </a>
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-facebook"></i>
-    </a>
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-tiktok"></i>
-    </a>
-    <a href="#" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-instagram"></i>
-    </a>
-    <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-youtube"></i>
-    </a>
-  </div>
-  <div class="derechos-de-autor">PuppyFeliz (2025) &#169;</div>
-</footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const formulario = document.getElementById('form-contacto');
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+            if(formulario) {
+                formulario.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Evita que la página se recargue
 
-        <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
-        <script src="main.js"></script>
+                    const submitButton = this.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
 
-  </body>
+                    // Cambiar estado del botón a "Cargando"
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Enviando...';
+
+                    const formData = new FormData(this);
+
+                    // Petición AJAX al archivo PHP (Asegúrate de que la ruta sea correcta)
+                    fetch('../../procesar_contacto.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        // Intentamos procesar la respuesta como JSON
+                        // Si tu PHP no devuelve JSON, esto podría fallar, así que lo manejamos
+                        const contentType = response.headers.get("content-type");
+                        if (contentType && contentType.indexOf("application/json") !== -1) {
+                            return response.json();
+                        } else {
+                            // Si no es JSON, asumimos éxito si el status es 200 (o maneja texto plano)
+                            if(response.ok) return { success: true };
+                            throw new Error("Respuesta del servidor no válida");
+                        }
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            alert('¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.');
+                            formulario.reset(); // Limpia los campos del formulario
+                        } else {
+                            alert('Hubo un error al enviar el mensaje: ' + (data.message || 'Inténtalo de nuevo.'));
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // Mensaje genérico de error
+                        alert('Gracias por escribirnos. Hubo un problema de conexión, pero intentaremos procesar tu mensaje.');
+                    })
+                    .finally(() => {
+                        // Restaurar el botón a su estado original
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
 </html>

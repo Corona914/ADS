@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso Admin | PuppyFeliz</title>
+    <link rel="icon" type="image/x-icon" href="../../imagenes/icono.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --color-principal: #ff8c00; --color-texto: #333; }
+        body { font-family: 'Quicksand', sans-serif; background-color: #f0f2f5; }
+        h1, h2, .navbar-brand { font-family: 'Lobster', cursive; }
+        .navbar-brand { font-size: 1.8rem; color: var(--color-principal) !important; }
+        .hero-login {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../../imagenes/hero-bg.jpg');
+            background-color: #333; background-size: cover; background-position: center;
+            height: 35vh; color: white; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .card-login { margin-top: -50px; border: none; border-radius: 20px; overflow: hidden; }
+        .login-header { background-color: var(--color-principal); padding: 30px 20px; text-align: center; color: white; }
+        .btn-puppy {
+            background-color: var(--color-principal); color: white; border: none;
+            border-radius: 50px; padding: 12px 30px; font-weight: bold; width: 100%;
+        }
+        .btn-puppy:hover { background-color: #e07b00; color: white; }
+        footer { background-color: #2c2c2c; color: #ccc; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../imagenes/icono.png" width="40" height="40" class="me-2" alt="Logo"> PuppyFeliz
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Donativos/donativos.html">Donativos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Adopta/adopta.html">Adopta</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Contacto/contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-login">
+      <div class="container">
+        <h1 class="display-5 fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>Inicio de sesión</h1>
+        <p class="fs-6">Acceso restringido únicamente para personal administrativo.</p>
+      </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                
+                <div class="card card-login shadow-lg">
+                    <div class="login-header">
+                        <img src="../../imagenes/icono.png" alt="Logo" width="60" class="mb-2 bg-white rounded-circle p-1">
+                        <h4 class="mb-0 fw-bold">Iniciar Sesión</h4>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        
+                        <div id="mensajeError" class="alert alert-danger d-none" role="alert">
+                            Usuario o contraseña incorrectos.
+                        </div>
+
+                        <form action="../../login_admin.php" method="POST">
+                            
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="email" required>
+                                <label for="email">Correo Electrónico</label>
+                            </div>
+
+                            <div class="input-group mb-4">
+                                <div class="form-floating flex-grow-1">
+                                    <input type="password" class="form-control" id="password" name="password" placeholder="Pass" required>
+                                    <label for="password">Contraseña</label>
+                                </div>
+                                <span class="input-group-text bg-white" style="cursor: pointer;" id="togglePassword">
+                                    <i class="bi bi-eye-slash" id="eyeIcon"></i>
+                                </span>
+                            </div>
+
+                            <div class="d-grid mb-4">
+                                <button type="submit" class="btn btn-puppy shadow-sm">Ingresar al Sistema</button>
+                            </div>
+                            
+                            <div class="text-center">
+                                <a href="../../index.html" class="text-decoration-none text-muted small">Volver al inicio</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center text-lg-start pt-5 pb-4 mt-auto">
+        <div class="container text-center"><small>© 2025 PuppyFeliz.</small></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Script simple solo para mostrar/ocultar contraseña y detectar error en URL
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Mostrar/Ocultar Password
+            const toggle = document.getElementById('togglePassword');
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+
+            toggle.addEventListener('click', () => {
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                icon.classList.toggle('bi-eye');
+                icon.classList.toggle('bi-eye-slash');
+            });
+
+            // 2. Mostrar alerta si la URL tiene ?error=1
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('error')) {
+                document.getElementById('mensajeError').classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

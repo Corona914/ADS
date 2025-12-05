@@ -1,350 +1,330 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <!-- Metadatos --><!--Son palabras que ayudan a que sitio se posicione en primeros lugares cuando lo hacemos publico-->
+<head>
     <meta charset="utf-8">
     <meta name="author" content="Ethiel Loo">
     <meta name="description" content="Pagina Web de ayuda a perros de la calle">
     <meta name="keywords" content="Ayuda, adopcion, rehabilitacion, donación">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Titulo -->
+    
     <title>PuppyFeliz | Ayuda a perros de la calle</title>
-    <!-- Favicon -->
+    
     <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <!-- Iconos de Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <!-- CSS -->
-    <link href="style.css" rel="stylesheet">
-    <!-- Google Fonts -->
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Rubik+Dirt&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
 
+    <style>
+        :root {
+            --color-principal: #ff8c00; /* Naranja estilo "patita" */
+            --color-secundario: #fff8f0;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Lobster', cursive;
+        }
+        /* Navbar */
+        .navbar-brand { font-size: 1.8rem; color: var(--color-principal) !important; }
+        .nav-link.active { color: var(--color-principal) !important; font-weight: bold; }
+        
+        /* Hero Section Simulado */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imagenes/hero-bg.jpg'); /* Asegurate de tener una imagen de fondo o cambia esto a un color */
+            background-color: #333; /* Fallback color */
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        /* Botones personalizados */
+        .btn-puppy {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-puppy:hover {
+            transform: scale(1.05);
+            background-color: #e07b00;
+            color: white;
+        }
 
-  </head>
-  <body>
-    <!-- Barra de navegacion -->
-    <nav class="navbar navbar-expand-md navbar-light">
-      <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-toggler" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        /* Imágenes redondeadas y sombras */
+        .img-rounded-custom {
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c2c2c;
+            color: #ccc;
+        }
+        .social-icon {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-icon:hover { color: var(--color-principal); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="imagenes/icono.png" width="40" height="40" class="d-inline-block align-text-top me-2" alt="">
+            PuppyFeliz
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbar-toggler">
-          <a class="navbar-brand" href="#">
-            <img src="imagenes/icono.png" width="50" alt="Logo de la página web">
-          </a>
-          <ul class="navbar-nav d-flex justify-content-center align-items-center">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subpaginas/Nosotros/nosotros.html">Nosotros</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subpaginas/Donativos/donativos.html">Donativos</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subpaginas/Adopta/adopta.html">Adopta</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="subpaginas/Contacto/contacto.html">Contacto</a>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="subpaginas/Nosotros/nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="subpaginas/Donativos/donativos.html">Donativos</a></li>
+            <li class="nav-item"><a class="nav-link" href="subpaginas/Adopta/adopta.html">Adopta</a></li>
+            <li class="nav-item"><a class="nav-link" href="subpaginas/Contacto/contacto.html">Contacto</a></li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-outline-dark rounded-pill px-4" href="subpaginas/Login_admin/login_admin.html">Login</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <!-- Seccion Hero -->
-    <section class="hero align-items-stretch">
-      <div href="#" class="logotipo" id="logotipo">
-        <h1 class="texto-animado" id="logo">Puppy Feliz</h1>
-        <p class="subtitulo">🐾Necesitan nuestro amor🐾</p>
+    <header class="hero">
+      <div class="container">
+        <h1 class="display-1 fw-bold mb-3">Puppy Feliz</h1>
+        <p class="lead fs-3 mb-4">🐾 Necesitan nuestro amor 🐾</p>
+        <a href="#historia" class="btn btn-puppy btn-lg">Conócenos</a>
       </div>
-    </main>
-  
-    <script src="./main.js"></script>
-      
-    </section>
+    </header>
 
-    <!-- Sobre Nosotros -->
-    <section id="sobre-mi" class="sobre-mi seccion-clara">
-      <div class="contenedor">
-        <h2 class="seccion-titulo">Sobre Nosotros</h2>
-        <p class="seccion-texto">Somos una casa con proposito de ayudar a los 
-          perros de la calle, queremos poder darles la oportunidad de tener lo que 
-          se merecen vivir en un hogar lleno de amor, en el que los cuiden, trayendo 
-          felicidad a las  mascotas y a las familias. 
-        </p>
-      </div>
-    </section>
-
-    <!-- Un poco sobre cachorros felices -->
-    <section id="historia" class="historia">
-      <h2 class="seccion-titulo"> Experiencias felices</h2>
-      <h3 class="seccion-descripcion">Estos son algunas de las historias de quienes ya son felices en su amoroso hogar</h3>
-      
-      <!-- Carrusel -->
-      <div id="historia-carrusel" class="carousel carousel-dark slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <div class="container">
-              <img class="historia-imagen" src="imagenes/fotodehistoriafeliz1.jpg" alt="Foto de Nancy">
-              <div class="historia-info">
-              <p class="cliente">MAX</p>
+    <section id="sobre-mi" class="py-5 bg-light">
+      <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="imagenes/fotodehistoriafeliz1.jpg" class="img-fluid img-rounded-custom" alt="Sobre nosotros">
             </div>
-              <p class="historia-texto">Max fue encontrado vagando por las calles de una ciudad, desnutrido y con miedo a las personas. 
-                Después de pasar tiempo en un refugio, donde recibió atención médica y entrenamiento, comenzó a ganar confianza. Con el tiempo, 
-                una familia lo adoptó, y se convirtió en un compañero leal y protector para los niños de la casa. Hoy, Max es un perro feliz que 
-                disfruta de largas caminatas por el parque y se siente seguro en su nuevo hogar.</p>
-              <div class="historia-info">
-      
-              </div>
+            <div class="col-md-6">
+                <h2 class="display-5 text-primary mb-4" style="color: var(--color-principal) !important;">Sobre Nosotros</h2>
+                <p class="lead">
+                    Somos una casa con propósito de ayudar a los perros de la calle. Queremos darles la oportunidad de tener lo que se merecen: vivir en un hogar lleno de amor.
+                </p>
+                <p>
+                    Trabajamos día a día trayendo felicidad tanto a las mascotas rehabilitadas como a las familias que deciden abrir sus corazones.
+                </p>
             </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container">
-              <img class="historia-imagen" src="imagenes/fotodehistoriafeliz2.jpg" alt="Foto de Nora">
-              <div class="historia-info">
-                <p class="cliente">BELLA</p>
-              </div>
-              <p class="historia-texto">Bella fue rescatada de una vida de maltrato en la calle, donde había pasado mucho tiempo sin comida ni 
-                refugio. Aunque inicialmente era muy tímida y desconfiada, con la ayuda de los voluntarios del refugio, Bella comenzó a abrir su corazón. 
-                Fue adoptada por una pareja que ya tenía otros perros y, con su paciencia y amor, Bella se transformó en una perra alegre y llena de energía. 
-                Ahora, Bella corre libremente por el jardín y disfruta de su vida como parte de la familia..</p>
-              <div class="historia-info">
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container">
-              <img class="historia-imagen" src="imagenes/fotodehistoriafeliz3.jpg" alt="Foto de Nora">
-              <div class="historia-info">
-                <p class="cliente">REX</p>
-              </div>
-              <p class="historia-texto">Rex fue encontrado en un vecindario, herido y con marcas de abuso. No confiaba en las personas y tenía 
-                miedo de cualquier movimiento brusco. Sin embargo, los cuidadores del refugio lo trataron con cuidado y cariño, y poco a poco, 
-                Rex comenzó a entender que no todas las personas eran malas. Un hombre de buen corazón lo adoptó y, con mucho trabajo y paciencia, 
-                Rex comenzó a adaptarse a su nueva vida. Hoy, es un perro cariñoso y amigable, que disfruta de estar rodeado de su familia y amigos peludos.
-              </p>
-              <div class="historia-info">
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container">
-              <img class="historia-imagen" src="imagenes/fotodehistoriafeliz5.jpg" alt="Foto de Nora">
-              <div class="historia-info">
-                <p class="cliente">APOLO</p>
-              </div>
-              <p class="historia-texto">Apolo fue encontrado en un basurero en muy malas condiciones, desnutrido y con miedo a los humanos. Con el amor y cuidado 
-                de los voluntarios, su carácter dulce y juguetón comenzó a resurgir. Un día, una familia con dos niños visitó el refugio buscando 
-                un perro para adoptar. Max se acercó tímidamente al más pequeño y, después de unos minutos, empezó a mover la cola y a lamerle la mano. 
-                Fue amor a primera vista. Ahora Apolo vive en una casa llena de amor, juega con los niños todos los días y nunca más tuvo que pasar hambre o frío. </p>
-              <div class="historia-info">
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container">
-              <img class="historia-imagen" src="imagenes/fotodehistoriafeliz4.jpg" alt="Foto de Leonardo">
-              <div class="historia-info">
-                <p class="cliente">LUNA</p>
-              </div>
-              <p class="historia-texto">Luna, una cachorra mestiza, fue encontrada temblando bajo un auto en una noche lluviosa. La acogió y, junto con los voluntarios, la cuidó con amor hasta que recuperó la confianza. Con el tiempo, Luna pasó de ser una perrita asustada a una juguetona y 
-                cariñosa compañera. Un día, Mariana, en busca de un amigo fiel, visitó el refugio y Luna, con un tierno gesto, apoyó su cabeza en sus rodillas. Fue amor a primera vista.
-                 Ahora, Luna vive en un hogar cálido y feliz, y junto a Mariana, visita el refugio cada mes para ayudar a otros perritos. </p>
-              <div class="historia-info">
-              </div>
-            </div>
-          </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#historia-carrusel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#historia-carrusel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
       </div>
     </section>
 
-    <!--Porque Adoptar-->
-    <section id="porqueadopcion" class="porqueadopcion seccion-clara">
-      <div class="porqueadopcion-contenedor">
-          <div class="porqueadopcion-texto">
-            <h2 class="seccion-titulo">¿Porque adoptar es la mejor decisión?</h2>
-              <p>
-                Adoptar es una forma de darle una segunda oportunidad a un animal que ha sido abandonado o maltratado. Además puede tener muchos beneficios para las personas, puede hacer que cambies tu vida para mejor por completo, por ejemplo:
-              </p>
-              <ul>
-                  <li>Reduce el riesgo de ansiedad y depresión.</li>
-                  <li>Crecer con una mascota les ayuda a desarrollarse mental y físicamente</li>
-                  <li>Le das una segunda oportunidad</li>
-                  <li>Te aporta diversión, amor, cariño y apoyo incondicional</li>
-                  <li>Promueve la empatía, la confianza y la motivación</li>
-              </ul>
-              <a href="subpaginas/Adopta/adopta.html" class="boton">Adopta</a>
-          </div>
-          <div class="porqueadopcion-imagen">
-              <img src="imagenes/porqueadoptar.jpg" alt="Gatito en adopción">
-          </div>
-      </div>
-  </section>
-  
-    
-    <!-- Gracias por tu apoyo -->
-    <section id="donar" class="donar">
-  <div class="donar-contenedor">
-    <div class="donar-imagen">
-      <img src="imagenes/fotodonar.jpg" alt="Gatito en adopción">
-    </div>
-    <div class="donar-texto">
-      <h2 class="seccion-titulo">Gracias por tu apoyo</h2>
-      <p>
-        Gracias por tu apoyo, cada vez más animales serán ayudados gracias a ti:
-      </p>
-      <a href="subpaginas/Donativos/donativos.html" class="boton">Donar</a>
-    </div>
-  </div>
-</section>
+    <section id="historia" class="py-5">
+      <div class="container text-center">
+        <h2 class="mb-2 display-6 fw-bold">Experiencias Felices</h2>
+        <p class="text-muted mb-5">Historias de quienes ya encontraron su hogar</p>
+        
+        <div id="historia-carrusel" class="carousel slide carousel-dark shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            
+            <div class="carousel-item active">
+              <div class="row g-0">
+                <div class="col-md-6">
+                    <img src="imagenes/fotodehistoriafeliz1.jpg" class="d-block w-100 h-100" style="object-fit: cover; min-height: 300px;" alt="Max">
+                </div>
+                <div class="col-md-6 d-flex align-items-center bg-white p-5">
+                    <div class="text-start">
+                        <h3 class="fw-bold text-warning">MAX</h3>
+                        <p>Max fue encontrado vagando por las calles. Después de recibir atención médica, una familia lo adoptó y se convirtió en un compañero leal. Hoy disfruta de largas caminatas.</p>
+                    </div>
+                </div>
+              </div>
+            </div>
 
-  
+            <div class="carousel-item">
+                <div class="row g-0">
+                  <div class="col-md-6">
+                      <img src="imagenes/fotodehistoriafeliz2.jpg" class="d-block w-100 h-100" style="object-fit: cover; min-height: 300px;" alt="Bella">
+                  </div>
+                  <div class="col-md-6 d-flex align-items-center bg-white p-5">
+                      <div class="text-start">
+                          <h3 class="fw-bold text-warning">BELLA</h3>
+                          <p>Rescatada de una vida difícil, Bella era tímida. Con paciencia y amor, se transformó en una perra alegre que ahora corre libremente por el jardín de su nueva familia.</p>
+                      </div>
+                  </div>
+                </div>
+            </div>
 
-    <!-- Preguntas Frecuentes -->
-    <section class="articulos justify-content-start seccion-clara">
-      <h2 class="seccion-titulo">Preguntas Frecuentes</h2>
-      <div class="container faq-container">
+            <div class="carousel-item">
+                <div class="row g-0">
+                  <div class="col-md-6">
+                      <img src="imagenes/fotodehistoriafeliz3.jpg" class="d-block w-100 h-100" style="object-fit: cover; min-height: 300px;" alt="Rex">
+                  </div>
+                  <div class="col-md-6 d-flex align-items-center bg-white p-5">
+                      <div class="text-start">
+                          <h3 class="fw-bold text-warning">REX</h3>
+                          <p>Rex tenía miedo, pero poco a poco aprendió a confiar. Un hombre de buen corazón lo adoptó y hoy es un perro cariñoso y amigable.</p>
+                      </div>
+                  </div>
+                </div>
+            </div>
 
-      <div class="faq-container">
-    
-        <!-- Pregunta 1 -->
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>¿Dónde están?</span>
-            <div class="faq-icon">+</div>
           </div>
-          <div class="faq-answer">
-            Estamos en la Ciudad de Mexico. No contamos con un albergue, somos un grupo de voluntarios y tenemos a los perros y gatos en hogares temporales, hasta encontrar el hogar definitivo en donde le darán una nueva oportunidad.
-          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#historia-carrusel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#historia-carrusel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
         </div>
-    
-        <!-- Pregunta 2 -->
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Rescaté un perro, ¿a dónde se los llevo?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            Actualmente no contamos con albergue físico, pero podemos ayudarte u orientarte en el proceso de acogida o buscar un hogar temporal.
-          </div>
-        </div>
-    
-        <!-- Pregunta 3 -->
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>¿Cuál es el proceso de adopción?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            El proceso incluye llenar una solicitud, entrevista y verificación del hogar para asegurarnos del bienestar del animal.
-          </div>
-        </div>
-    
       </div>
     </section>
-    
 
+    <section class="py-5 bg-secondary bg-opacity-10">
+      <div class="container">
+        
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-2">
+                <img src="imagenes/porqueadoptar.jpg" class="img-fluid img-rounded-custom mb-3" alt="Adoptar">
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <h2 class="fw-bold mb-3">¿Por qué adoptar?</h2>
+                <p class="lead">Adoptar salva vidas y transforma la tuya.</p>
+                <ul class="list-group list-group-flush bg-transparent mb-4">
+                    <li class="list-group-item bg-transparent"><i class="bi bi-heart-fill text-danger me-2"></i>Reduce la ansiedad y depresión.</li>
+                    <li class="list-group-item bg-transparent"><i class="bi bi-stars text-warning me-2"></i>Fomenta la empatía y confianza.</li>
+                    <li class="list-group-item bg-transparent"><i class="bi bi-house-heart-fill text-primary me-2"></i>Das una segunda oportunidad.</li>
+                </ul>
+                <a href="subpaginas/Adopta/adopta.html" class="btn btn-puppy">¡Quiero Adoptar!</a>
+            </div>
+        </div>
 
+        <hr class="my-5">
 
-   <!-- Contacto -->
-<section id="contacto" class="contacto">
-  <h2 class="seccion-titulo">Contactanos</h2>
-  <div class="contact-container">
-    <form class="contact-form">
-      <h3>Envíanos un mensaje</h3>
-      <input type="text" placeholder="Nombre*" required>
-      <input type="email" placeholder="E-mail*" required>
-      <input type="text" placeholder="Asunto">
-      <textarea placeholder="Mensaje*" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="imagenes/fotodonar.jpg" class="img-fluid img-rounded-custom mb-3" alt="Donar">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-3">Gracias por tu apoyo</h2>
+                <p class="lead">Somos una organización sin fines de lucro. Tu ayuda hace posible que sigamos rescatando.</p>
+                <p>Cada peso cuenta para alimentos, medicinas y refugio.</p>
+                <a href="subpaginas/Donativos/donativos.html" class="btn btn-outline-success btn-lg mt-2">Hacer una Donación</a>
+            </div>
+        </div>
 
-    <div class="contact-info">
-      <div>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <p>5540897867</p>
       </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <p>PuppyFeliz</p>
-      </div>
-      <div>
-        <a href="https://www.tiktok.com/@TuUsuario" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="https://www.youtube.com/@TuCanal" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
-        <p>puppyfeliz</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-    
-    
-    <!-- Pie de pagina (footer) -->
-    <footer class="seccion-oscura d-flex flex-column align-items-center justify-content-center"> 
-      <img class="footer-logo" src="imagenes/icono - copia.png" alt="Logo del portafolio">
-      <p class="footer-texto text-center">En PuppyFeliz rescatamos <br>
-        animales en situación de abandono,<br> 
-        dándoles una segunda oportunidad<br>
-         con amor y cuidados. <br>
-         Fomentamos la empatía, <br>
-         el respeto y la adopción responsable.</p>
-      <div class="iconos-redes-sociales d-flex flex-wrap align-items-center justify-content-center">
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Preguntas Frecuentes</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="accordionFAQ">
+                    
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            ¿Dónde están ubicados?
+                        </button>
+                      </h2>
+                      <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            Estamos en la <strong>Ciudad de México</strong>. No contamos con un albergue físico único; somos una red de hogares temporales hasta encontrar el hogar definitivo.
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Rescaté un perro, ¿a dónde lo llevo?
+                        </button>
+                      </h2>
+                      <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            Actualmente no podemos recibir animales directamente por falta de espacio físico, pero podemos orientarte en el proceso de buscarle un hogar temporal o definitivo.
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            ¿Cuál es el proceso de adopción?
+                        </button>
+                      </h2>
+                      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            El proceso incluye llenar una solicitud, una entrevista breve y una verificación del hogar para asegurar el bienestar del animal.
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+            </div>
+        </div>
       </div>
-      <div class="derechos-de-autor">PuppyFeliz (2025) &#169;</div>
+    </section>
+
+    <footer class="text-center text-lg-start pt-5 pb-4">
+        <div class="container text-center text-md-start">
+            <div class="row text-center text-md-start">
+                
+                <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 fw-bold text-warning">PuppyFeliz</h5>
+                    <p>Rescatamos animales en situación de abandono dándoles una segunda oportunidad con amor y cuidados.</p>
+                </div>
+
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 fw-bold">Contacto</h5>
+                    <p><i class="bi bi-envelope me-2"></i> perlaethieljuarezloo@gmail.com</p>
+                    <p><i class="bi bi-whatsapp me-2"></i> 5540897867</p>
+                </div>
+
+                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 fw-bold">Síguenos</h5>
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            
+            <hr class="mb-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-12 text-center">
+                    <p>© 2025 PuppyFeliz. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
-
-        <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
-        <script src="main.js"></script>
-
-  </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+    <script src="main.js"></script>
+</body>
 </html>

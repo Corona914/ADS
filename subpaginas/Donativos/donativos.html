@@ -1,225 +1,356 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <!-- Metadatos --><!--Son palabras que ayudan a que sitio se posicione en primeros lugares cuando lo hacemos publico-->
+<head>
     <meta charset="utf-8">
-    <meta name="author" content="Ethiel Loo">
-    <meta name="description" content="Pagina Web de ayuda a perros de la calle">
-    <meta name="keywords" content="Ayuda, adopcion, rehabilitacion, donación">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Titulo -->
-    <title>PuppyFeliz | Ayuda a perros de la calle</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <!-- Iconos de Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <!-- CSS -->
-    <link href="style.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Rubik+Dirt&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    <meta name="author" content="Ethiel Loo">
+    <title>Donativos | PuppyFeliz</title>
 
+    <link rel="icon" type="image/x-icon" href="../../imagenes/icono.png">
 
-  </head>
-  <body>
-  <!-- Barra de navegacion -->
-  <nav class="navbar navbar-expand-md navbar-light">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-toggler" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbar-toggler">
-        <a class="navbar-brand" href="#">
-          <img src="imagenes/icono.png" width="50" alt="Logo de la página web">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-principal: #ff8c00; /* Naranja PuppyFeliz */
+            --color-secundario: #fff8f0;
+            --color-texto: #333;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--color-texto);
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Lobster', cursive;
+        }
+
+        /* Navbar */
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--color-principal) !important;
+        }
+
+        .nav-link.active {
+            color: var(--color-principal) !important;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero-donativos {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../imagenes/hero-bg.jpg');
+            background-color: #555; 
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Botones */
+        .btn-puppy {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-puppy:hover {
+            transform: scale(1.02);
+            background-color: #e07b00;
+            color: white;
+        }
+
+        /* Tarjetas de Información */
+        .card-donativo {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .card-donativo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-header-custom {
+            background-color: var(--color-principal);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .dato-bancario {
+            font-family: 'Share Tech Mono', monospace; /* Opcional si quieres fuente monoespaciada para números */
+            font-size: 1.2rem;
+            color: #0d6efd;
+            font-weight: bold;
+        }
+
+        /* Sección Estadísticas */
+        .stats-section {
+            background-color: #2c2c2c;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .counter-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--color-principal);
+            font-family: 'Lobster', cursive;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c2c2c;
+            color: #ccc;
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-icon:hover {
+            color: var(--color-principal);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../imagenes/icono.png" width="40" height="40" class="me-2" alt="Logo">
+            PuppyFeliz
         </a>
-        <ul class="navbar-nav d-flex justify-content-center align-items-center">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="../../index.html">Inicio</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../Donativos/donativos.html">Donativos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../Adopta/adopta.html">Adopta</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../Contacto/contacto.html">Contacto</a>
-          </li>
-        </ul>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link active" href="donativos.html">Donativos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Adopta/adopta.html">Adopta</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Contacto/contacto.html">Contacto</a></li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-outline-dark rounded-pill px-4" href="../Login_admin/login_admin.html">Login</a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-    <!-- Seccion Hero -->
-    <section class="hero align-items-stretch">
-      <div href="#" class="logotipo" id="logotipo">
-        <h1 class="texto-animado" id="logo">Donativos</h1>
-        <p class="subtitulo">Gracias</p>
+    <header class="hero-donativos">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Donativos</h1>
+        <p class="fs-5">Tu ayuda hace posible nuestra misión.</p>
       </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <h2 class="text-center mb-5 fw-bold" style="color: var(--color-principal);">¿Cómo puedo donar?</h2>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card card-donativo h-100">
+                    <div class="card-header-custom">
+                        <i class="bi bi-bank me-2"></i> TRANSFERENCIA BANCARIA
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <img src="../../imagenes/Tarjeta.png" alt="Tarjeta" class="img-fluid mb-3" style="max-height: 100px;">
+                        <h4 class="mb-3">BANORTE</h4>
+                        <div class="mb-3">
+                            <small class="text-muted d-block">Cuenta</small>
+                            <span class="dato-bancario">0147026358</span>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted d-block">CLABE Interbancaria</small>
+                            <span class="dato-bancario">072580001470263584</span>
+                        </div>
+                        <p class="text-muted mt-3">A nombre de: <strong>Puppy Feliz</strong><br>RFC: PAN000210PS1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-donativo h-100">
+                    <div class="card-header-custom bg-success">
+                        <i class="bi bi-box-seam me-2"></i> DONATIVO EN ESPECIE
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                             <img src="../../imagenes/Comida.png" alt="Comida" class="img-fluid mb-3" style="max-height: 100px;">
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Alimento para perro y gato (cualquier marca)</li>
+                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Arena para gatos</li>
+                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Artículos de limpieza (cloro, escobas)</li>
+                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Correas, camas, transportadoras</li>
+                        </ul>
+                        <div class="text-center mt-3">
+                            <a href="mailto:puppyfeliz@gmail.com" class="btn btn-outline-success btn-sm">Contáctanos para entrega</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h3 class="text-center mb-4 fw-bold">Envía tu comprobante</h3>
+                        <p class="text-center text-muted mb-4">Si realizaste una transferencia, por favor ayúdanos enviando tu comprobante para registrar tu donación.</p>
+                        
+                        <form id="donationForm" class="needs-validation" novalidate enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="donorName" class="form-label fw-bold">Nombre completo</label>
+                                <input type="text" class="form-control" id="donorName" name="donorName" required placeholder="Tu nombre">
+                                <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="donorComment" class="form-label fw-bold">Comentario (Opcional)</label>
+                                <textarea class="form-control" id="donorComment" name="donorComment" rows="3" placeholder="¿Algo que quieras compartirnos?"></textarea>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="donationReceipt" class="form-label fw-bold">Adjuntar Comprobante</label>
+                                <input type="file" class="form-control" id="donationReceipt" name="donationReceipt" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <div class="invalid-feedback">Por favor adjunta el archivo.</div>
+                                <div class="form-text">Formatos aceptados: PDF, JPG, PNG</div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-puppy btn-lg">Enviar Comprobante</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
-  
-    <script src="./main.js"></script>
-      
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h2 class="display-6">Gracias a tu apoyo hemos ayudado a:</h2>
+                </div>
+                <div class="col-md-6">
+                    <div class="counter-box">
+                        <span class="counter-number">8,500</span>
+                        <h3 class="fw-bold">Animales</h3>
+                        <p class="lead">Y seguimos contando...</p>
+                        <div class="mt-4">
+                            <a href="../Adopta/adopta.html" class="btn btn-outline-light rounded-pill px-4">Adoptar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-
-<!--Seccion Donar-->
-<section id="donar" class="donar-seccion seccion-clara">
-  <h1 class="titulo-donar">¿Cómo puedo donar?</h1>
-  
-  <div class="contenedor-donar">
-    <div class="donar-cuenta">
-      <h4>CUENTA</h4>
-      <p><strong>Banco:</strong> <span class="banco">BANORTE</span></p>
-      <p><strong>Cuenta:</strong> <span class="resaltado">0147026358</span></p>
-      <p><strong>CLABE:</strong> <span class="resaltado">072580001470263584</span></p>
-      <p>A nombre de <strong>Puppy Feliz</strong></p>
-      <p><strong>RFC</strong> PAN000210PS1</p>
-      <img src="imagenes/Tarjeta.png" alt="Tarjeta de crédito" class="imagen-cuenta">
-    </div>
-
-    <div class="donar-otros">
-      <h4>OTRO</h4>
-      <ul>
-        <li>Alimento para perro y gato, cualquier marca.</li>
-        <li>Arena para gatos.</li>
-        <li>Artículos de limpieza como cloro, limpiadores, guantes, escobas, trapeadores.</li>
-        <li>Collares, correas, juguetes, camas, casas, <span class="ingles">kennels</span>, jaulas.</li>
-      </ul>
-      <p>Contacta: puppyfeliz@gmail.com</p>
-      <img src="imagenes/Comida.png" alt="Croquetas para perros" class="imagen-otros">
-    </div>
-  </div>
-</section>
-
-    
-
-<!--Animales ayudados-->
-
-<section id="animalesayudados" class="animales-ayudados seccion-oscura">
-  <div class="container">
-    <div class="row align-items-center">
-      <!-- Texto a la izquierda -->
-      <div class="col-md-6 contenido-texto">
-        <h2>Gracias a tu apoyo durante</h2>
-        <h2>toda nuestra existencia hemos</h2>
-        <h2>demasiados animalitos aproximadamente: </h2>
-        <h1 class="contador">8,500</h1>
-        <h2 class="subtexto">Animales</h2>
-      </div>
-
-      <!-- Imagen + Botones a la derecha -->
-      <div class="col-md-6 text-center">
-        <img src="imagenes/perros-y-gatos.png" alt="Animales felices" class="img-fluid mb-4" style="max-width: 250px;">
-        <div class="botones-acciones">
-          
-          <a href="../Donativos/donativos.html" class="boton">Donar</a>
-        
-          <a href="../Adopta/adopta.html" class="boton">Adoptar</a>
+    <footer class="text-center text-lg-start pt-5 pb-4 mt-auto">
+        <div class="container text-center text-md-start">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold text-warning">PuppyFeliz</h5>
+                    <small>Rescatando con amor desde 2025.</small>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <small>© 2025 Todos los derechos reservados.</small>
+                </div>
+            </div>
         </div>
-        
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-    
-   
-
-   <!-- Contacto -->
-<section id="contacto" class="contacto">
-  <h2 class="seccion-titulo">Contacto</h2>
-  <div class="contact-container">
-    <form class="contact-form">
-      <h3>Envíanos un mensaje</h3>
-      <input type="text" placeholder="Nombre*" required>
-      <input type="email" placeholder="E-mail*" required>
-      <input type="text" placeholder="Asunto">
-      <textarea placeholder="Mensaje*" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
-
-    <div class="contact-info">
-      <div>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <p>5540897867</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <p>PuppyFeliz</p>
-      </div>
-      <div>
-        <a href="https://www.tiktok.com/@TuUsuario" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="https://www.youtube.com/@TuCanal" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
-        <p>puppyfeliz</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-    
-    
-    <!-- Pie de pagina (footer) -->
-    <footer class="seccion-oscura d-flex flex-column align-items-center justify-content-center"> 
-      <img class="footer-logo" src="imagenes/icono - copia.png" alt="Logo del portafolio">
-      <p class="footer-texto text-center">En PuppyFeliz rescatamos <br>
-        animales en situación de abandono,<br> 
-        dándoles una segunda oportunidad<br>
-         con amor y cuidados. <br>
-         Fomentamos la empatía, <br>
-         el respeto y la adopción responsable.</p>
-      <div class="iconos-redes-sociales d-flex flex-wrap align-items-center justify-content-center">
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
-      </div>
-      <div class="derechos-de-autor">PuppyFeliz (2025) &#169;</div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          // Lógica del Formulario de Donación
+          const form = document.getElementById('donationForm');
+          
+          if(form) {
+              form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validación visual de Bootstrap
+                if (!form.checkValidity()) {
+                  e.stopPropagation();
+                  form.classList.add('was-validated');
+                  return;
+                }
 
-        <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
-        <script src="main.js"></script>
+                const submitButton = form.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                submitButton.disabled = true;
+                submitButton.textContent = 'Enviando...';
 
-  </body>
+                const formData = new FormData(form);
+
+                // Asegúrate de que la ruta 'procesar_donacion.php' sea correcta desde esta ubicación
+                fetch('../../procesar_donacion.php', {
+                  method: 'POST',
+                  body: formData
+                })
+                .then(response => {
+                    const contentType = response.headers.get("content-type");
+                    if (contentType && contentType.indexOf("application/json") !== -1) {
+                        return response.json();
+                    } else {
+                        // Si no devuelve JSON, asumimos éxito simple
+                        if(response.ok) return { message: "Gracias por tu donativo. Comprobante recibido." };
+                        throw new Error("Error en el servidor");
+                    }
+                })
+                .then(data => {
+                  alert(data.message || 'Gracias por tu donación.');
+                  form.reset();
+                  form.classList.remove('was-validated');
+                })
+                .catch(error => {
+                  console.error('Error:', error);
+                  alert('Ocurrió un error al procesar tu donación. Por favor, intenta de nuevo.');
+                })
+                .finally(() => {
+                    submitButton.disabled = false;
+                    submitButton.textContent = originalText;
+                });
+              });
+          }
+      });
+    </script>
+</body>
 </html>

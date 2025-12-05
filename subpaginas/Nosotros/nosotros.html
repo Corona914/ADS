@@ -1,298 +1,325 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <!-- Metadatos --><!--Son palabras que ayudan a que sitio se posicione en primeros lugares cuando lo hacemos publico-->
+<head>
     <meta charset="utf-8">
-    <meta name="author" content="Ethiel Loo">
-    <meta name="description" content="Pagina Web de ayuda a perros de la calle">
-    <meta name="keywords" content="Ayuda, adopcion, rehabilitacion, donación">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Titulo -->
-    <title>PuppyFeliz | Ayuda a perros de la calle</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <!-- Iconos de Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <!-- CSS -->
-    <link href="style.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Rubik+Dirt&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
+    <meta name="author" content="Ethiel Loo">
+    <title>Nosotros | PuppyFeliz</title>
 
+    <link rel="icon" type="image/x-icon" href="../../imagenes/icono.png">
 
-  </head>
-  <body>
- <!-- Barra de navegacion -->
- <nav class="navbar navbar-expand-md navbar-light">
-  <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-toggler" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbar-toggler">
-      <a class="navbar-brand" href="#">
-        <img src="imagenes/icono.png" width="50" alt="Logo de la página web">
-      </a>
-      <ul class="navbar-nav d-flex justify-content-center align-items-center">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="../../index.html">Inicio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Nosotros/nosotros.html">Nosotros</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Donativos/donativos.html">Donativos</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Adopta/adopta.html">Adopta</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../Contacto/contacto.html">Contacto</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
 
-    <!-- Seccion Hero -->
-    <section class="hero align-items-stretch">
-      <div href="#" class="logotipo" id="logotipo">
-        <h1 class="texto-animado" id="logo">Nosotros</h1>
-        <p class="subtitulo">Conocenos</p>
+    <style>
+        :root {
+            --color-principal: #ff8c00; /* Naranja PuppyFeliz */
+            --color-secundario: #fff8f0;
+            --color-texto: #333;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--color-texto);
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Lobster', cursive;
+        }
+
+        /* Navbar */
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--color-principal) !important;
+        }
+
+        .nav-link.active {
+            color: var(--color-principal) !important;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero-nosotros {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../imagenes/hero-bg.jpg');
+            background-color: #555; 
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Tarjetas Generales */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            height: 100%;
+            background: white;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Misión y Visión */
+        .mv-card {
+            padding: 2rem;
+            border-left: 5px solid var(--color-principal);
+        }
+
+        /* Sección Problemas */
+        .problem-icon {
+            font-size: 2.5rem;
+            color: var(--color-principal);
+            margin-bottom: 1rem;
+        }
+
+        /* Sección Qué Hacemos */
+        .service-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        .service-icon {
+            min-width: 50px;
+            height: 50px;
+            background-color: var(--color-secundario);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-principal);
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        /* Estadísticas */
+        .stats-section {
+            background-color: #2c2c2c;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .counter-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--color-principal);
+            font-family: 'Lobster', cursive;
+        }
+
+        /* Botones */
+        .btn-puppy {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-puppy:hover {
+            transform: scale(1.05);
+            background-color: #e07b00;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c2c2c;
+            color: #ccc;
+        }
+        .social-icon {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-icon:hover {
+            color: var(--color-principal);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../imagenes/icono.png" width="40" height="40" class="me-2" alt="Logo">
+            PuppyFeliz
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Donativos/donativos.html">Donativos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Adopta/adopta.html">Adopta</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Contacto/contacto.html">Contacto</a></li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-outline-dark rounded-pill px-4" href="../Login_admin/login_admin.html">Login</a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </main>
-  
-    <script src="./main.js"></script>
-      
+    </nav>
+
+    <header class="hero-nosotros">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Sobre Nosotros</h1>
+        <p class="fs-5">Conoce nuestra historia y nuestra pasión.</p>
+      </div>
+    </header>
+
+    <section class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card-custom mv-card h-100">
+                    <h2 class="text-warning mb-3" style="color: var(--color-principal)!important;">Misión</h2>
+                    <p class="lead text-muted">Inspirar un cambio positivo en la vida de perros en situación de calle, promoviendo la adopción responsable, el cuidado digno y la construcción de una comunidad más empática con los animales.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card-custom mv-card h-100">
+                    <h2 class="text-warning mb-3" style="color: var(--color-principal)!important;">Visión</h2>
+                    <p class="lead text-muted">Ser una plataforma de referencia en México que transforme historias de abandono en historias de amor, generando conciencia, acción y esperanza para cada perrito que busca un hogar.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-   <!-- Misión y Visión -->
-<section id="misionvision" class="misionvision seccion-clara">
-  <div class="misionvision-contenedor">
-    <div class="caja-mv mision">
-      <h2 class="seccion-titulo">Misión</h2>
-      <p>
-        Inspirar un cambio positivo en la vida de perros en situación de calle, promoviendo la adopción responsable, el cuidado digno y la construcción de una comunidad más empática con los animales.
-      </p>
-    </div>
-    <div class="caja-mv vision">
-      <h2 class="seccion-titulo">Visión</h2>
-      <p>
-        Ser una plataforma de referencia en México que transforme historias de abandono en historias de amor, generando conciencia, acción y esperanza para cada perrito que busca un hogar.
-      </p>
-    </div>
-  </div>
-</section>
- 
-
-
-<!-- SECCIÓN: Problemas -->
-<section class="problemas ">
-  <div class="problemas-contenedor">
-    <h2 class="seccion-titulo ">Problemas a los que nos enfrentamos</h2>
-    <ul class="problemas-lista">
-      <li><strong>Abandono:</strong> Cada día cientos de perros son dejados en las calles.</li>
-      <li><strong>Maltrato:</strong> Muchos animales sufren violencia física o negligencia.</li>
-      <li><strong>Falta de recursos:</strong> No siempre contamos con alimentos, medicamentos o espacio suficiente.</li>
-      <li><strong>Desinformación:</strong> Las personas no siempre entienden la importancia de la adopción y la esterilización.</li>
-    </ul>
-  </div>
-</section>
-
-<!--Seccion:Que enfrentamos--> 
-
-<section id="porqueadopcion" class="porqueadopcion seccion-clara">
-  <div class="porqueadopcion-contenedor">
-    <div class="porqueadopcion-texto">
-      <h2 class="seccion-titulo">¿Qué es lo que hacemos?</h2>
-      <p>
-        En PuppyFeliz, trabajamos con amor y compromiso para transformar la vida de los perros callejeros 
-        y sus futuros cuidadores.
-         Nuestro objetivo es brindarles una segunda oportunidad a través de acciones concretas que no solo salvan vidas.
-          Estas son algunas de las labores que realizamos día a día:
-      </p>
-      
-      <ul class="list-unstyled">
-        <li class="item-icono-texto">
-          <div class="icono-circulo"><i class="bi bi-check-lg"></i></div>
-          <div class="texto-item">
-            <p><strong>Rescate</strong></p>
-            <p>Localizamos y rescatamos perros en situación de abandono, maltrato o riesgo,
-               brindándoles atención inmediata y un espacio seguro.
-              </p>
-          </div>
-        </li>
-        <li class="item-icono-texto">
-          <div class="icono-circulo"><i class="bi bi-check-lg"></i></div>
-          <div class="texto-item">
-            <p><strong>Educación</strong></p>
-            <p>Enseñamos a la comunidad sobre la tenencia responsable, el bienestar animal 
-              y la importancia de adoptar en lugar de comprar.
-              </p>
-          </div>
-        </li>
-        <li class="item-icono-texto">
-          <div class="icono-circulo"><i class="bi bi-check-lg"></i></div>
-          <div class="texto-item">
-            <p><strong>Adopciones</strong></p>
-            <p>Buscamos hogares amorosos y responsables para 
-              cada perro rescatado, asegurándonos de que encuentren
-               un lugar donde puedan ser felices.
-              </p>
-          </div>
-        </li>
-        <li class="item-icono-texto">
-          <div class="icono-circulo"><i class="bi bi-check-lg"></i></div>
-          <div class="texto-item">
-            <p><strong>Guardería canina</strong></p>
-            <p>Si necesitas salir de viaje o por motivos personales
-               no puedes cuidar a tu mascota por unos días, contamos
-                con un servicio tipo guardería
-              </p>
-          </div>
-        </li>
-        <li class="item-icono-texto">
-          <div class="icono-circulo"><i class="bi bi-check-lg"></i></div>
-          <div class="texto-item">
-            <p><strong>Paseos</strong></p>
-            <p>Ofrecemos paseos y momentos recreativos para 
-              que los perros se ejerciten, socialicen y liberen
-               estrés mientras esperan su nuevo hogar.
-
-              </p>
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div class="porqueadopcion-imagen">
-      <img src="imagenes/fotoperroygatofeliz.png" alt="Perro y gato feliz">
-    </div>
-  </div>
-</section>
-
-
-<!--Animales ayudados-->
-
-<section id="animalesayudados" class="animales-ayudados seccion-oscura">
-  <div class="container">
-    <div class="row align-items-center">
-      <!-- Texto a la izquierda -->
-      <div class="col-md-6 contenido-texto">
-        <h2>Gracias a tu apoyo durante</h2>
-        <h2>toda nuestra existencia hemos</h2>
-        <h2>demasiados animalitos aproximadamente: </h2>
-        <h1 class="contador">8,500</h1>
-        <h2 class="subtexto">Animales</h2>
-      </div>
-
-      <!-- Imagen + Botones a la derecha -->
-      <div class="col-md-6 text-center">
-        <img src="imagenes/perros-y-gatos.png" alt="Animales felices" class="img-fluid mb-4" style="max-width: 250px;">
-        <div class="botones-acciones">
-          
-          <a href="../Donativos/donativos.html" class="boton">Donar</a>
-        
-          <a href="../Adopta/adopta.html" class="boton">Adoptar</a>
+    <section class="py-5" style="background-color: var(--color-secundario);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Problemas que enfrentamos</h2>
+                <p class="text-muted">La realidad que buscamos cambiar día a día.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom p-4 text-center">
+                        <i class="bi bi-box-arrow-right problem-icon"></i>
+                        <h5 class="fw-bold">Abandono</h5>
+                        <p class="small text-muted">Cada día cientos de perros son dejados en las calles sin rumbo.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom p-4 text-center">
+                        <i class="bi bi-bandaid problem-icon"></i>
+                        <h5 class="fw-bold">Maltrato</h5>
+                        <p class="small text-muted">Muchos sufren violencia física, negligencia o indiferencia.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom p-4 text-center">
+                        <i class="bi bi-coin problem-icon"></i>
+                        <h5 class="fw-bold">Falta de Recursos</h5>
+                        <p class="small text-muted">Escasez de alimento y medicamentos para atenderlos a todos.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom p-4 text-center">
+                        <i class="bi bi-info-circle problem-icon"></i>
+                        <h5 class="fw-bold">Desinformación</h5>
+                        <p class="small text-muted">Falta de cultura sobre adopción y esterilización.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-  
+    <section class="container my-5 py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-4" style="color: var(--color-principal);">¿Qué es lo que hacemos?</h2>
+                <p class="mb-4">Trabajamos con amor y compromiso para transformar vidas. Nuestro objetivo es brindar segundas oportunidades a través de acciones concretas:</p>
+                
+                <div class="service-item">
+                    <div class="service-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold">Rescate</h5>
+                        <p class="small text-muted mb-0">Atención inmediata y espacios seguros para perros en riesgo.</p>
+                    </div>
+                </div>
 
-   
+                <div class="service-item">
+                    <div class="service-icon"><i class="bi bi-book-half"></i></div>
+                    <div>
+                        <h5 class="fw-bold">Educación</h5>
+                        <p class="small text-muted mb-0">Enseñamos tenencia responsable y bienestar animal.</p>
+                    </div>
+                </div>
 
+                <div class="service-item">
+                    <div class="service-icon"><i class="bi bi-house-heart-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold">Adopciones</h5>
+                        <p class="small text-muted mb-0">Buscamos el hogar perfecto para cada rescatado.</p>
+                    </div>
+                </div>
 
-   <!-- Contacto -->
-<section id="contacto" class="contacto seccion-clara">
-  <h2 class="seccion-titulo">Contacto</h2>
-  <div class="contact-container">
-    <form class="contact-form">
-      <h3>Envíanos un mensaje</h3>
-      <input type="text" placeholder="Nombre*" required>
-      <input type="email" placeholder="E-mail*" required>
-      <input type="text" placeholder="Asunto">
-      <textarea placeholder="Mensaje*" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
+                <div class="service-item">
+                    <div class="service-icon"><i class="bi bi-tree-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold">Paseos y Recreación</h5>
+                        <p class="small text-muted mb-0">Momentos para ejercitarse y liberar estrés.</p>
+                    </div>
+                </div>
 
-    <div class="contact-info">
-      <div>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <p>5540897867</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <p>PuppyFeliz</p>
-      </div>
-      <div>
-        <a href="https://www.tiktok.com/@TuUsuario" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <p>@puppyfeliz</p>
-      </div>
-      <div>
-        <a href="https://www.youtube.com/@TuCanal" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
-        <p>puppyfeliz</p>
-      </div>
-    </div>
-  </div>
-</section>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="../../imagenes/fotoperroygatofeliz.png" alt="Mascotas felices" class="img-fluid rounded-4 shadow-lg">
+            </div>
+        </div>
+    </section>
 
-    
-    
-    <!-- Pie de pagina (footer) -->
-    <footer class="seccion-oscura d-flex flex-column align-items-center justify-content-center"> 
-      <img class="footer-logo" src="imagenes/icono - copia.png" alt="Logo del portafolio">
-      <p class="footer-texto text-center">En PuppyFeliz rescatamos <br>
-        animales en situación de abandono,<br> 
-        dándoles una segunda oportunidad<br>
-         con amor y cuidados. <br>
-         Fomentamos la empatía, <br>
-         el respeto y la adopción responsable.</p>
-      <div class="iconos-redes-sociales d-flex flex-wrap align-items-center justify-content-center">
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <a href="mailto:perlaethieljuarezloo@gmail.com" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube"></i>
-        </a>
-      </div>
-      <div class="derechos-de-autor">PuppyFeliz (2025) &#169;</div>
+    <section class="stats-section">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="display-6 mb-3">Gracias a tu apoyo hemos ayudado a:</h2>
+                    <span class="counter-number">8,500</span>
+                    <h3 class="fw-bold mb-4">Animales</h3>
+                    
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <a href="../Donativos/donativos.html" class="btn btn-puppy btn-lg">Hacer Donativo</a>
+                        <a href="../Adopta/adopta.html" class="btn btn-outline-light btn-lg rounded-pill">Quiero Adoptar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-lg-start pt-5 pb-4 mt-auto">
+        <div class="container text-center text-md-start">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold text-warning">PuppyFeliz</h5>
+                    <small>Rescatando con amor desde 2025.</small>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <small>© 2025 Todos los derechos reservados.</small>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-        <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
-        <script src="main.js"></script>
-
-  </body>
+</body>
 </html>
